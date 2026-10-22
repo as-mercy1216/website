@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mihret Alemu's personal portfolio showcasing skills, projects, education, and achievements.">
+  <meta name="theme-color" content="#080c19">
+  <title>Mihret Alemu | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- Welcome animation -->
+  
+<div class="welcome-screen" id="welcomeScreen">
+  <p class="welcome-greeting">HELLO, WORLD! 👋</p>
+  <h1 class="welcome-name">I'm Mihret.</h1>
+  <p class="welcome-description">
+    Welcome to my creative space, where ideas become digital experiences.
+  </p>
+</div>
+
+
+  <!-- Scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Navigation -->
+  <header class="header">
+    <a href="#home" class="logo">Mihret<span>.</span></a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Toggle navigation" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav class="navigation" id="navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="theme-toggle" id="themeToggle"
+      aria-label="Toggle light and dark theme">☀</button>
+  </header>
+
+  
+     
+<main>
+    <section class="hero section" id="home">
+  <div class="hero-background" aria-hidden="true"></div>
+
+<div class="hero-effects" aria-hidden="true">
+  <span class="glow-orb orb-one"></span>
+  <span class="glow-orb orb-two"></span>
+  <span class="light-curve curve-one"></span>
+  <span class="light-curve curve-two"></span>
+</div>
+
+ 
+
+<div class="hero-content">
+  <p class="eyebrow">THOUGHTS INTO SYSTEMS</p>
+
+  <h1>Hello, I'm <span class="accent">Mihret Alemu</span></h1>
+
+  <h2>
+    Aspiring <span id="roleText">Aspiring Developer</span><span class="cursor">|</span>
+  </h2>
+
+  <p class="hero-description">
+    I explore ideas, solve problems, and turn what I learn
+    into practical digital experiences.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#projects" class="button primary-button">Explore My Work</a>
+    <a href="#contact" class="button secondary-button">Contact Me</a>
+  </div>
+
+  <a href="#" class="button secondary-button cv-link" id="cvLink">
+  Download My CV
+</a>
+</div>
+
+
+</section>
+
+ 
+<!-- About -->
+<section class="section about-section" id="about">
+  <p class="eyebrow">GET TO KNOW ME</p>
+  <h2 class="section-title">About <span class="accent">Me</span></h2>
+
+  <p class="section-description">
+     — an aspiring developer driven by curiosity,
+    problem-solving, and the desire to turn ideas into something real.
+  </p>
+
+  <div class="about-layout">
+
+    <!-- My Journey -->
+    <article class="about-card journey-card">
+      <h3>My Journey</h3>
+      <p>
+        Learning step by step, building projects, and growing
+        through every challenge.
+      </p>
+    </article>
+
+    <!-- My Mindset -->
+    <article class="about-card mindset-card">
+      <h3>My Mindset</h3>
+      <p>
+        I believe in understanding problems, staying curious,
+        and never stopping learning.
+      </p>
+    </article>
+
+    <!-- Center Photo -->
+    <div class="about-photo">
+      <div class="about-photo-ring">
+        <img src="./images/5960681958901747852.jpg" alt="Portrait of Mihret Alemu">
+      </div>
+      
+    </div>
+
+    <!-- My Interests -->
+    <article class="about-card interests-card">
+      <h3>My Interests</h3>
+      <p>
+        Web development, backend systems, databases,
+        and creative digital experiences.
+      </p>
+    </article>
+
+    <!-- My Goals -->
+    <article class="about-card goals-card">
+      <h3>My Goals</h3>
+      <p>
+        To build useful, reliable, and thoughtful digital
+        solutions while becoming a skilled developer.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+
+    
+<!-- Skills Dashboard -->
+<section class="section skills-section" id="skills">
+  <p class="eyebrow">WHAT I WORK WITH</p>
+
+  <h2 class="section-title">
+    My <span class="accent">Skills</span>
+  </h2>
+
+  <p class="section-description">
+    A growing collection of technical, creative, and digital skills
+    that I use to explore ideas and build meaningful experiences.
+  </p>
+
+  <div class="skills-dashboard">
+
+    <!-- 1. Web Development -->
+    <article class="skill-category">
+      <div class="skill-category-heading">
+        <span class="skill-category-icon frontend-icon">
+          <i class="fa-solid fa-code"></i>
+        </span>
+        <div>
+          <h3>Web Development</h3>
+          <p>Creating websites and interactive experiences</p>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>HTML</span>
+          <span class="skill-level">Confident</span>
+        </div>
+        <div class="skill-track">
+          <span class="skill-fill turquoise-fill" data-width="85%"></span>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>CSS</span>
+          <span class="skill-level">Confident</span>
+        </div>
+        <div class="skill-track">
+          <span class="skill-fill turquoise-fill" data-width="85%"></span>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>JavaScript</span>
+          <span class="skill-level">Confident</span>
+        </div>
+        <div class="skill-track">
+          <span class="skill-fill turquoise-fill" data-width="85%"></span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Programming & Databases -->
+    <article class="skill-category">
+      <div class="skill-category-heading">
+        <span class="skill-category-icon backend-icon">
+          <i class="fa-solid fa-database"></i>
+        </span>
+        <div>
+          <h3>Programming &amp; Databases</h3>
+          <p>Programming logic and data management</p>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>Java</span>
+          <span class="skill-level">Confident</span>
+        </div>
+        <div class="skill-track">
+          <span class="skill-fill purple-fill" data-width="85%"></span>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>C++</span>
+          <span class="skill-level">Confident</span>
+        </div>
+        <div class="skill-track">
+          <span class="skill-fill purple-fill" data-width="85%"></span>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>SQL / Database</span>
+          <span class="skill-level">Confident</span>
+        </div>
+        <div class="skill-track">
+          <span class="skill-fill purple-fill" data-width="85%"></span>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>Backend Development</span>
+          <span class="skill-level">Intermediate</span>
+        </div>
+        <div class="skill-track">
+          <span class="skill-fill purple-fill" data-width="60%"></span>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>Git &amp; GitHub</span>
+          <span class="skill-level">Confident</span>
+        </div>
+        <div class="skill-track">
+          <span class="skill-fill purple-fill" data-width="85%"></span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. Design -->
+    <article class="skill-category">
+      <div class="skill-category-heading">
+        <span class="skill-category-icon design-icon">
+          <i class="fa-solid fa-pen-ruler"></i>
+        </span>
+        <div>
+          <h3>Design</h3>
+          <p>Visual creativity and user experiences</p>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>Graphic Design</span>
+          <span class="skill-level">Confident</span>
+        </div>
+        <div class="skill-track">
+          <span class="skill-fill turquoise-fill" data-width="85%"></span>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>UI/UX Design</span>
+          <span class="skill-level">Confident</span>
+        </div>
+        <div class="skill-track">
+          <span class="skill-fill turquoise-fill" data-width="85%"></span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. Media & Social Media -->
+    <article class="skill-category">
+      <div class="skill-category-heading">
+        <span class="skill-category-icon media-icon">
+          <i class="fa-solid fa-photo-film"></i>
+        </span>
+        <div>
+          <h3>Media &amp; Social Media</h3>
+          <p>Digital content and communication</p>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>Video Editing</span>
+          <span class="skill-level">Intermediate</span>
+        </div>
+        <div class="skill-track">
+          <span class="skill-fill purple-fill" data-width="60%"></span>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>Social Media Management</span>
+          <span class="skill-level">Beginner</span>
+        </div>
+        <div class="skill-track">
+          <span class="skill-fill purple-fill" data-width="30%"></span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+   
+
+<!-- Projects -->
+<section class="section projects-section" id="projects">
+  <p class="eyebrow">MY WORK</p>
+  <h2 class="section-title">My <span class="accent">Projects</span></h2>
+
+  <p class="section-description">
+    Explore my projects in web development, databases, and programming.
+  </p>
+
+  <div class="project-controls">
+    <input
+      type="search"
+      id="projectSearch"
+      placeholder="Search my projects..."
+      aria-label="Search projects"
+    >
+
+    <div class="filter-list" id="categoryFilters">
+      <button class="filter-button active" data-category="all">All</button>
+      <button class="filter-button" data-category="website">Websites</button>
+      <button class="filter-button" data-category="database">Databases</button>
+      <button class="filter-button" data-category="code">Java &amp; C++</button>
+    </div>
+  </div>
+
+  <!-- JavaScript will display your projects here -->
+  <div class="project-grid" id="projectGrid"></div>
+
+  <p class="empty-state" id="emptyProjects">
+    No projects in this category yet. Check back soon!
+  </p>
+
+  <!-- Project details popup -->
+  <div class="project-modal" id="projectModal" hidden>
+    <div class="project-modal-backdrop" data-close-modal></div>
+
+    <div
+      class="project-modal-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalProjectTitle"
+    >
+      <button
+        class="project-modal-close"
+        id="closeProjectModal"
+        aria-label="Close project details"
+      >&times;</button>
+
+      <p class="project-tag" id="modalProjectCategory"></p>
+      <h3 id="modalProjectTitle"></h3>
+      <p id="modalProjectDescription"></p>
+
+      <h4>Technologies</h4>
+      <div class="project-modal-tech" id="modalProjectTech"></div>
+
+      <div class="project-modal-links" id="modalProjectLinks"></div>
+    </div>
+  </div>
+</section>
+
+
+
+    <!-- Education -->
+    <section class="section" id="education">
+      <p class="eyebrow">MY LEARNING</p>
+      <h2 class="section-title">
+        Education &amp; <span class="accent">Certifications</span>
+      </h2>
+
+      <div class="timeline">
+        <article class="timeline-item">
+          <span class="timeline-dot"></span>
+          <h3>Your Education</h3>
+          <p>Add your institution, field of study, and dates.</p>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-dot"></span>
+          <h3>Courses &amp; Certifications</h3>
+          <p>Add completed courses and certificates when available.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section class="section" id="achievements">
+      <p class="eyebrow">PROGRESS &amp; RECOGNITION</p>
+      <h2 class="section-title">
+        Achievements &amp; <span class="accent">Awards</span>
+      </h2>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <strong data-count="0">0</strong>
+          <span>Projects completed</span>
+        </article>
+
+        <article class="stat-card">
+          <strong data-count="0">0</strong>
+          <span>Technologies learned</span>
+        </article>
+
+        <article class="stat-card">
+          <strong data-count="0">0</strong>
+          <span>Certificates earned</span>
+        </article>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item">
+          <span class="timeline-dot"></span>
+          <h3>My Learning Journey</h3>
+          <p>Add important milestones and achievements as you progress.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" id="testimonials">
+      <p class="eyebrow">KIND WORDS</p>
+      <h2 class="section-title">Testimonials</h2>
+
+      <article class="info-card">
+        <p>
+          Real feedback from teammates, mentors, clients, or lecturers
+          can appear here.
+        </p>
+        <p class="testimonial-note">
+          Add genuine testimonials when you have permission to share them.
+        </p>
+      </article>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact-section" id="contact">
+      <p class="eyebrow">LET'S CONNECT</p>
+      <h2 class="section-title">Contact <span class="accent">Me</span></h2>
+
+      <p class="section-description">
+        Have a project or opportunity in mind? I'd love to hear from you.
+      </p>
+
+      <div class="contact-links">
+        <a href="mailto:your.email@example.com">Email</a>
+        <a href="https://www.linkedin.com/"
+          target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/"
+          target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <label for="contactName">Your name</label>
+        <input id="contactName" name="name" required
+          placeholder="Enter your name">
+
+        <label for="contactEmail">Your email</label>
+        <input id="contactEmail" name="email" type="email" required
+          placeholder="you@example.com">
+
+        <label for="contactMessage">Message</label>
+        <textarea id="contactMessage" name="message" rows="5" required
+          placeholder="Write your message..."></textarea>
+
+        <button type="submit" class="button primary-button">
+          Prepare Message
+        </button>
+        <p id="formMessage" aria-live="polite"></p>
+      </form>
+
+      <p class="local-clock">
+        Addis Ababa time: <time id="localClock">--:--:--</time>
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© <span id="currentYear"></span> Mihret Alemu. Built with care.</p>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- Project details modal -->
+  <div class="project-modal" id="projectModal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true"
+      aria-labelledby="modalTitle">
+
+      <button class="modal-close" id="modalClose"
+        aria-label="Close project details">×</button>
+
+      <p class="eyebrow">PROJECT DETAILS</p>
+      <h2 id="modalTitle">Project title</h2>
+      <p id="modalDescription"></p>
+
+      <button class="button secondary-button" id="modalDone">
+        Close details
+      </button>
+    </div>
+  </div>
+</body>
+</html>

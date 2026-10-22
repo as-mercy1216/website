@@ -350,3 +350,249 @@ if ("IntersectionObserver" in window) {
 
   statNumbers.forEach((element) => statObserver.observe(element));
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const skillFills = document.querySelectorAll(".skill-fill");
+
+  const animateSkills = () => {
+    skillFills.forEach((bar) => {
+      bar.style.width = bar.dataset.width;
+    });
+  };
+
+  const skillsSection = document.querySelector("#skills");
+
+  if (!skillsSection) return;
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateSkills();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    observer.observe(skillsSection);
+  } else {
+    animateSkills();
+  }
+});
+
+/* ===== Projects Data ===== */
+
+// Add your real projects inside this array.
+// Leave it empty until you are ready to add them.
+const projects = [
+  /*
+  {
+    title: "My Website",
+    category: "website",
+    description: "Explain what your website does.",
+    details: "Describe what you built, why you built it, and what you learned.",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    icon: "01",
+    links: [
+      { label: "View Live Website", url: "https://example.com" },
+      { label: "View Source Code", url: "https://github.com/username/repository" }
+    ]
+  }
+  */
+];
+
+/* ===== Render Project Cards ===== */
+
+const projectGrid = document.getElementById("projectGrid");
+const projectSearch = document.getElementById("projectSearch");
+const categoryFilters = document.getElementById("categoryFilters");
+const emptyProjects = document.getElementById("emptyProjects");
+
+const projectModal = document.getElementById("projectModal");
+const closeProjectModal = document.getElementById("closeProjectModal");
+
+let selectedCategory = "all";
+
+function renderProjects() {
+  if (!projectGrid) return;
+
+  const searchTerm = projectSearch.value.toLowerCase().trim();
+
+  const filteredProjects = projects.filter((project) => {
+    const matchesCategory =
+      selectedCategory === "all" ||
+      project.category === selectedCategory;
+
+    const searchableText = [
+      project.title,
+      project.description,
+      project.details,
+      ...(project.technologies || [])
+    ].join(" ").toLowerCase();
+
+    const matchesSearch = searchableText.includes(searchTerm);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  projectGrid.replaceChildren();
+
+  filteredProjects.forEach((project) => {
+    const card = document.createElement("article");
+    card.className = "project-card";
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", `View ${project.title} details`);
+
+    const visual = document.createElement("div");
+    visual.className = "project-visual";
+    visual.textContent = project.icon || "✦";
+
+    const content = document.createElement("div");
+    content.className = "project-card-content";
+
+    const tag = document.createElement("p");
+    tag.className = "project-tag";
+    tag.textContent = {
+      website: "WEB DEVELOPMENT",
+      database: "DATABASE PROJECT",
+      code: "JAVA / C++ PROGRAM"
+    }[project.category] || "PROJECT";
+
+    const title = document.createElement("h3");
+    title.textContent = project.title;
+
+    const description = document.createElement("p");
+    description.textContent = project.description;
+
+    const techTags = document.createElement("div");
+    techTags.className = "project-tech-tags";
+
+    (project.technologies || []).forEach((technology) => {
+      const tag = document.createElement("span");
+      tag.textContent = technology;
+      techTags.appendChild(tag);
+    });
+
+    const openLabel = document.createElement("span");
+    openLabel.className = "project-open";
+    openLabel.textContent = "View details ↗";
+
+    content.append(tag, title, description, techTags, openLabel);
+    card.append(visual, content);
+
+    card.addEventListener("click", () => openProjectDetails(project));
+
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openProjectDetails(project);
+      }
+    });
+
+    projectGrid.appendChild(card);
+  });
+
+  emptyProjects.hidden = filteredProjects.length > 0;
+}
+
+/* ===== Open Project Details ===== */
+
+function openProjectDetails(project) {
+  document.getElementById("modalProjectCategory").textContent =
+    project.category.toUpperCase();
+
+  document.getElementById("modalProjectTitle").textContent =
+    project.title;
+
+  document.getElementById("modalProjectDescription").textContent =
+    project.details || project.description;
+
+  const techContainer = document.getElementById("modalProjectTech");
+  techContainer.replaceChildren();
+
+  (project.technologies || []).forEach((technology) => {
+    const tag = document.createElement("span");
+    tag.textContent = technology;
+    techContainer.appendChild(tag);
+  });
+
+  const linksContainer = document.getElementById("modalProjectLinks");
+  linksContainer.replaceChildren();
+
+  (project.links || []).forEach((link) => {
+    if (!link.url) return;
+
+    try {
+      const url = new URL(link.url);
+
+      if (!["https:", "http:"].includes(url.protocol)) return;
+
+      const anchor = document.createElement("a");
+      anchor.href = url.href;
+      anchor.textContent = link.label || "View Project";
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+
+      linksContainer.appendChild(anchor);
+    } catch {
+      // Ignore invalid links.
+    }
+  });
+
+  projectModal.hidden = false;
+  closeProjectModal.focus();
+}
+
+function hideProjectDetails() {
+  projectModal.hidden = true;
+}
+
+/* ===== Search and Category Filters ===== */
+
+if (projectSearch) {
+  projectSearch.addEventListener("input", renderProjects);
+}
+
+if (categoryFilters) {
+  categoryFilters.addEventListener("click", (event) => {
+    const button = event.target.closest(".filter-button");
+    if (!button) return;
+
+    selectedCategory = button.dataset.category;
+
+    categoryFilters.querySelectorAll(".filter-button")
+      .forEach((item) => {
+        const active = item === button;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+
+    renderProjects();
+  });
+}
+
+/* ===== Close the Details Popup ===== */
+
+if (closeProjectModal) {
+  closeProjectModal.addEventListener("click", hideProjectDetails);
+}
+
+if (projectModal) {
+  projectModal.addEventListener("click", (event) => {
+    if (event.target.hasAttribute("data-close-modal")) {
+      hideProjectDetails();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !projectModal.hidden) {
+      hideProjectDetails();
+    }
+  });
+}
+
+// Display projects when the page loads.
+renderProjects();
+
+
