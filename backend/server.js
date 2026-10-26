@@ -1,9 +1,11 @@
-
 const express = require("express");
+const cors = require("cors");
 const db = require("./database");
 
 const app = express();
 const PORT = 3000;
+app.use(cors());
+app.use(express.json());
 
 // Allow Express to read JSON data
 app.use(express.json());

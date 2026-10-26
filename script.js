@@ -1,32 +1,37 @@
 
-// ===== 1. Mobile navigation =====
+/* ===== 1. Mobile Navigation ===== */
 const menuToggle = document.getElementById("menuToggle");
 const navigation = document.getElementById("navigation");
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = navigation.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.textContent = isOpen ? "×" : "☰";
-});
-
-navigation.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navigation.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.textContent = "☰";
+if (menuToggle && navigation) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.textContent = isOpen ? "×" : "☰";
   });
-});
 
-// ===== 2. Remember the visitor's theme =====
+  navigation.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navigation.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    });
+  });
+}
+
+/* ===== 2. Remember Visitor Theme ===== */
 const themeToggle = document.getElementById("themeToggle");
 
 function applyTheme(theme) {
   document.body.classList.toggle("light-theme", theme === "light");
-  themeToggle.textContent = theme === "light" ? "☾" : "☀";
-  themeToggle.setAttribute(
-    "aria-label",
-    theme === "light" ? "Switch to dark theme" : "Switch to light theme"
-  );
+
+  if (themeToggle) {
+    themeToggle.textContent = theme === "light" ? "☾" : "☀";
+    themeToggle.setAttribute(
+      "aria-label",
+      theme === "light" ? "Switch to dark theme" : "Switch to light theme"
+    );
+  }
 }
 
 let savedTheme = "dark";
@@ -34,375 +39,107 @@ let savedTheme = "dark";
 try {
   savedTheme = localStorage.getItem("portfolio-theme") || "dark";
 } catch (error) {
-  // The site still works if browser storage is unavailable.
+  // The site still works if storage is unavailable.
 }
 
 applyTheme(savedTheme);
 
-themeToggle.addEventListener("click", () => {
-  const nextTheme = document.body.classList.contains("light-theme")
-    ? "dark"
-    : "light";
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const nextTheme = document.body.classList.contains("light-theme")
+      ? "dark"
+      : "light";
 
-  applyTheme(nextTheme);
+    applyTheme(nextTheme);
 
-  try {
-    localStorage.setItem("portfolio-theme", nextTheme);
-  } catch (error) {
-    // Theme changes still work for the current page.
-  }
-});
+    try {
+      localStorage.setItem("portfolio-theme", nextTheme);
+    } catch (error) {
+      // Theme changes still work for this page.
+    }
+  });
+}
 
-// ===== 3. Animated professional roles =====
+/* ===== 3. Animated Professional Roles ===== */
 const roleText = document.getElementById("roleText");
 const roles = ["Developer", "Problem Solver", "Lifelong Learner"];
 
-let roleIndex = 0;
-let characterIndex = roles[0].length;
-let deleting = false;
+if (roleText) {
+  let roleIndex = 0;
+  let characterIndex = roles[0].length;
+  let deleting = false;
 
-function animateRole() {
-  const currentRole = roles[roleIndex];
+  function animateRole() {
+    const currentRole = roles[roleIndex];
 
-  if (deleting) {
-    characterIndex--;
-  } else {
-    characterIndex++;
-  }
+    characterIndex += deleting ? -1 : 1;
+    roleText.textContent = currentRole.slice(0, characterIndex);
 
-  roleText.textContent = currentRole.slice(0, characterIndex);
+    let delay = deleting ? 55 : 100;
 
-  let delay = deleting ? 55 : 100;
-
-  if (!deleting && characterIndex === currentRole.length) {
-    deleting = true;
-    delay = 1200;
-  } else if (deleting && characterIndex === 0) {
-    deleting = false;
-    roleIndex = (roleIndex + 1) % roles.length;
-    delay = 300;
-  }
-
-  window.setTimeout(animateRole, delay);
-}
-
-window.setTimeout(animateRole, 1800);
-
-// ===== 4. Project search and filters =====
-const projectCards = [...document.querySelectorAll(".project-card")];
-const projectSearch = document.getElementById("projectSearch");
-const technologyFilter = document.getElementById("technologyFilter");
-const emptyProjects = document.getElementById("emptyProjects");
-const filterButtons = [...document.querySelectorAll(".filter-button")];
-
-let activeCategory = "all";
-
-function filterProjects() {
-  const query = projectSearch.value.trim().toLowerCase();
-  const selectedTechnology = technologyFilter.value;
-  let visibleCount = 0;
-
-  projectCards.forEach((card) => {
-    const searchableText = [
-      card.dataset.title,
-      card.dataset.description,
-      card.textContent,
-      card.dataset.tech
-    ].join(" ").toLowerCase();
-
-    const technologies = (card.dataset.tech || "")
-      .toLowerCase()
-      .split(/\s+/);
-
-    const matchesSearch = searchableText.includes(query);
-    const matchesCategory =
-      activeCategory === "all" ||
-      card.dataset.category === activeCategory;
-    const matchesTechnology =
-      selectedTechnology === "all" ||
-      technologies.includes(selectedTechnology);
-
-    const visible =
-      matchesSearch && matchesCategory && matchesTechnology;
-
-    card.hidden = !visible;
-
-    if (visible) visibleCount++;
-  });
-
-  emptyProjects.hidden = visibleCount !== 0;
-}
-
-projectSearch.addEventListener("input", filterProjects);
-technologyFilter.addEventListener("change", filterProjects);
-
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    activeCategory = button.dataset.category;
-
-    filterButtons.forEach((item) => {
-      const active = item === button;
-      item.classList.toggle("active", active);
-      item.setAttribute("aria-pressed", String(active));
-    });
-
-    filterProjects();
-  });
-
-  button.setAttribute(
-    "aria-pressed",
-    String(button.classList.contains("active"))
-  );
-});
-
-// ===== 5. Project detail popups =====
-const projectModal = document.getElementById("projectModal");
-const modalTitle = document.getElementById("modalTitle");
-const modalDescription = document.getElementById("modalDescription");
-const modalClose = document.getElementById("modalClose");
-const modalDone = document.getElementById("modalDone");
-
-let previousFocus = null;
-
-function openProject(card) {
-  previousFocus = document.activeElement;
-
-  modalTitle.textContent = card.dataset.title || "Project details";
-  modalDescription.textContent =
-    card.dataset.description || "More details coming soon.";
-
-  projectModal.classList.add("open");
-  projectModal.setAttribute("aria-hidden", "false");
-  document.body.classList.add("modal-open");
-  modalClose.focus();
-}
-
-function closeProject() {
-  projectModal.classList.remove("open");
-  projectModal.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("modal-open");
-
-  if (previousFocus) previousFocus.focus();
-}
-
-projectCards.forEach((card) => {
-  card.addEventListener("click", () => openProject(card));
-
-  card.addEventListener("keydown", (event) => {
-    if (event.target !== card) return;
-
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openProject(card);
+    if (!deleting && characterIndex === currentRole.length) {
+      deleting = true;
+      delay = 1200;
+    } else if (deleting && characterIndex === 0) {
+      deleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+      delay = 300;
     }
-  });
-});
 
-modalClose.addEventListener("click", closeProject);
-modalDone.addEventListener("click", closeProject);
-
-projectModal.addEventListener("click", (event) => {
-  if (event.target === projectModal) closeProject();
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && projectModal.classList.contains("open")) {
-    closeProject();
-  }
-});
-
-// ===== 6. Scroll progress and back-to-top =====
-const scrollProgress = document.getElementById("scrollProgress");
-const backToTop = document.getElementById("backToTop");
-
-function updateScrollUI() {
-  const scrollableHeight =
-    document.documentElement.scrollHeight - window.innerHeight;
-
-  const progress =
-    scrollableHeight > 0
-      ? (window.scrollY / scrollableHeight) * 100
-      : 0;
-
-  scrollProgress.style.width = `${progress}%`;
-  backToTop.classList.toggle("visible", window.scrollY > 350);
-}
-
-window.addEventListener("scroll", updateScrollUI, { passive: true });
-window.addEventListener("resize", updateScrollUI);
-
-backToTop.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
-
-updateScrollUI();
-
-// ===== 7. Addis Ababa live clock =====
-const localClock = document.getElementById("localClock");
-
-function updateClock() {
-  const now = new Date();
-
-  localClock.textContent = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Africa/Addis_Ababa",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false
-  }).format(now);
-}
-
-updateClock();
-window.setInterval(updateClock, 1000);
-
-// ===== 8. Current year =====
-document.getElementById("currentYear").textContent =
-  new Date().getFullYear();
-
-// ===== 9. Contact form starter behavior =====
-const contactForm = document.getElementById("contactForm");
-const formMessage = document.getElementById("formMessage");
-
-contactForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  const name = document.getElementById("contactName").value.trim();
-  const email = document.getElementById("contactEmail").value.trim();
-  const message = document.getElementById("contactMessage").value.trim();
-
-  const subject = encodeURIComponent(`Portfolio message from ${name}`);
-  const body = encodeURIComponent(
-    `Name: ${name}\nEmail: ${email}\n\n${message}`
-  );
-
-  // Replace this address with your real email before publishing.
-  const destination = "your.email@example.com";
-
-  if (destination === "your.email@example.com") {
-    formMessage.textContent =
-      "The form is ready for setup. Replace the example email in script.js with your real email to prepare messages.";
-    return;
+    window.setTimeout(animateRole, delay);
   }
 
-  formMessage.textContent = "Opening your email application...";
-  window.location.href =
-    `mailto:${destination}?subject=${subject}&body=${body}`;
-});
-
-// ===== 10. Active navigation link =====
-const sections = [...document.querySelectorAll("main section[id]")];
-const navLinks = [...navigation.querySelectorAll("a")];
-
-if ("IntersectionObserver" in window) {
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-
-        navLinks.forEach((link) => {
-          const active = link.getAttribute("href") === `#${entry.target.id}`;
-
-          if (active) {
-            link.classList.add("active");
-            link.setAttribute("aria-current", "location");
-          } else {
-            link.classList.remove("active");
-            link.removeAttribute("aria-current");
-          }
-        });
-      });
-    },
-    { rootMargin: "-30% 0px -60% 0px" }
-  );
-
-  sections.forEach((section) => sectionObserver.observe(section));
+  window.setTimeout(animateRole, 1800);
 }
 
-// ===== 11. Animated statistics =====
-const statNumbers = [...document.querySelectorAll("[data-count]")];
+/* ===== 4. Project Data ===== */
 
-if ("IntersectionObserver" in window) {
-  const statObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-
-        const element = entry.target;
-        const target = Number(element.dataset.count) || 0;
-        const duration = 900;
-        const start = performance.now();
-
-        function countUp(now) {
-          const progress = Math.min((now - start) / duration, 1);
-          element.textContent = Math.round(target * progress);
-
-          if (progress < 1) {
-            window.requestAnimationFrame(countUp);
-          }
-        }
-
-        window.requestAnimationFrame(countUp);
-        statObserver.unobserve(element);
-      });
-    },
-    { threshold: 0.5 }
-  );
-
-  statNumbers.forEach((element) => statObserver.observe(element));
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  const skillFills = document.querySelectorAll(".skill-fill");
-
-  const animateSkills = () => {
-    skillFills.forEach((bar) => {
-      bar.style.width = bar.dataset.width;
-    });
-  };
-
-  const skillsSection = document.querySelector("#skills");
-
-  if (!skillsSection) return;
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animateSkills();
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.2 });
-
-    observer.observe(skillsSection);
-  } else {
-    animateSkills();
-  }
-});
-
-/* ===== Projects Data ===== */
-
-// Add your real projects inside this array.
-// Leave it empty until you are ready to add them.
 const projects = [
-  /*
-  {
-    title: "My Website",
+   {
+    title: "Felege Yordanos Sunday School Website",
     category: "website",
-    description: "Explain what your website does.",
-    details: "Describe what you built, why you built it, and what you learned.",
+    description: "A website for a Sunday school.",
+    details: "A website presenting the Sunday school's information, classes, events, and activities.",
     technologies: ["HTML", "CSS", "JavaScript"],
-    icon: "01",
-    links: [
-      { label: "View Live Website", url: "https://example.com" },
-      { label: "View Source Code", url: "https://github.com/username/repository" }
-    ]
-  }
-  */
+    icon: "📚",
+    url: "https://felegeyodanossenbet.netlify.app/"
+  },
+  {
+    title: "My Portfolio Website",
+    category: "website",
+    description: "A personal website showcasing my skills and projects.",
+    details: "A responsive portfolio website presenting my technical skills, education, certifications, and projects.",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    icon: "💻",
+    url: "#home"
+  },
+  
+  {
+    title: "Secha Car Management System",
+    category: "code",
+    description: "A car management system project.",
+    details: "A software project for managing car-related information and operations. Visit the GitHub repository to explore the source code.",
+    technologies: ["Add your project technologies here"],
+    icon: "🚗",
+    url: "https://github.com/as-mercy1216/SECHAGARAGE"
+  },
+  
+{
+  title: "Hotel Management System",
+  category: "database",
+  description: "A hotel management system with UML-based system design.",
+  details: "A hotel management project covering reservation use cases, including making, modifying, and cancelling reservations. Explore the repository for the project files and UML diagrams.",
+  technologies: ["UML", "Visual Paradigm", "Database Design"],
+  icon: "🏨",
+  url: "https://github.com/as-mercy1216/Hotel-management-system"
+}
+
+
+ 
 ];
 
-/* ===== Render Project Cards ===== */
 
+/* ===== 5. Render and Filter Projects ===== */
 const projectGrid = document.getElementById("projectGrid");
 const projectSearch = document.getElementById("projectSearch");
 const categoryFilters = document.getElementById("categoryFilters");
@@ -413,10 +150,13 @@ const closeProjectModal = document.getElementById("closeProjectModal");
 
 let selectedCategory = "all";
 
+
 function renderProjects() {
   if (!projectGrid) return;
 
-  const searchTerm = projectSearch.value.toLowerCase().trim();
+  const searchTerm = projectSearch
+    ? projectSearch.value.toLowerCase().trim()
+    : "";
 
   const filteredProjects = projects.filter((project) => {
     const matchesCategory =
@@ -430,9 +170,7 @@ function renderProjects() {
       ...(project.technologies || [])
     ].join(" ").toLowerCase();
 
-    const matchesSearch = searchableText.includes(searchTerm);
-
-    return matchesCategory && matchesSearch;
+    return matchesCategory && searchableText.includes(searchTerm);
   });
 
   projectGrid.replaceChildren();
@@ -469,9 +207,9 @@ function renderProjects() {
     techTags.className = "project-tech-tags";
 
     (project.technologies || []).forEach((technology) => {
-      const tag = document.createElement("span");
-      tag.textContent = technology;
-      techTags.appendChild(tag);
+      const techTag = document.createElement("span");
+      techTag.textContent = technology;
+      techTags.appendChild(techTag);
     });
 
     const openLabel = document.createElement("span");
@@ -482,6 +220,18 @@ function renderProjects() {
     card.append(visual, content);
 
     card.addEventListener("click", () => openProjectDetails(project));
+    card.addEventListener("click", () => {
+  if (project.url.startsWith("#")) {
+    document.querySelector(project.url)?.scrollIntoView({
+      behavior: "smooth"
+    });
+  } else {
+    window.open(project.url, "_blank", "noopener,noreferrer");
+  }
+});
+    card.addEventListener("click", () => {
+  alert("Project card clicked!");
+});
 
     card.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
@@ -493,63 +243,80 @@ function renderProjects() {
     projectGrid.appendChild(card);
   });
 
-  emptyProjects.hidden = filteredProjects.length > 0;
+  if (emptyProjects) {
+    emptyProjects.hidden = filteredProjects.length > 0;
+  }
 }
 
-/* ===== Open Project Details ===== */
 
+/* ===== 6. Load Frontend Projects ===== */
+function loadProjects() {
+  renderProjects();
+}
+
+/* ===== 7. Project Details Popup ===== */
 function openProjectDetails(project) {
-  document.getElementById("modalProjectCategory").textContent =
-    project.category.toUpperCase();
-
-  document.getElementById("modalProjectTitle").textContent =
-    project.title;
-
-  document.getElementById("modalProjectDescription").textContent =
-    project.details || project.description;
-
+  if (!projectModal) return;
+console.log("Opening project details:", project.title);
+console.log("Modal found:", !!projectModal);
+  const category = document.getElementById("modalProjectCategory");
+  const title = document.getElementById("modalProjectTitle");
+  const description = document.getElementById("modalProjectDescription");
   const techContainer = document.getElementById("modalProjectTech");
-  techContainer.replaceChildren();
-
-  (project.technologies || []).forEach((technology) => {
-    const tag = document.createElement("span");
-    tag.textContent = technology;
-    techContainer.appendChild(tag);
-  });
-
   const linksContainer = document.getElementById("modalProjectLinks");
-  linksContainer.replaceChildren();
 
-  (project.links || []).forEach((link) => {
-    if (!link.url) return;
+  if (category) category.textContent = project.category.toUpperCase();
+  if (title) title.textContent = project.title;
 
-    try {
-      const url = new URL(link.url);
+  if (description) {
+    description.textContent = project.details || project.description;
+  }
 
-      if (!["https:", "http:"].includes(url.protocol)) return;
+  if (techContainer) {
+    techContainer.replaceChildren();
 
-      const anchor = document.createElement("a");
-      anchor.href = url.href;
-      anchor.textContent = link.label || "View Project";
-      anchor.target = "_blank";
-      anchor.rel = "noopener noreferrer";
+    (project.technologies || []).forEach((technology) => {
+      const tag = document.createElement("span");
+      tag.textContent = technology;
+      techContainer.appendChild(tag);
+    });
+  }
 
-      linksContainer.appendChild(anchor);
-    } catch {
-      // Ignore invalid links.
-    }
-  });
+  if (linksContainer) {
+    linksContainer.replaceChildren();
+
+    (project.links || []).forEach((link) => {
+      if (!link.url) return;
+
+      try {
+        const url = new URL(link.url);
+
+        if (!["https:", "http:"].includes(url.protocol)) return;
+
+        const anchor = document.createElement("a");
+        anchor.href = url.href;
+        anchor.textContent = link.label || "View Project";
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+
+        linksContainer.appendChild(anchor);
+      } catch (error) {
+        // Ignore invalid links.
+      }
+    });
+  }
 
   projectModal.hidden = false;
-  closeProjectModal.focus();
+  console.log("Modal hidden after opening:", projectModal.hidden);
+
+  if (closeProjectModal) closeProjectModal.focus();
 }
 
 function hideProjectDetails() {
-  projectModal.hidden = true;
+  if (projectModal) projectModal.hidden = true;
 }
 
-/* ===== Search and Category Filters ===== */
-
+/* ===== 8. Project Search and Category Filters ===== */
 if (projectSearch) {
   projectSearch.addEventListener("input", renderProjects);
 }
@@ -559,21 +326,19 @@ if (categoryFilters) {
     const button = event.target.closest(".filter-button");
     if (!button) return;
 
-    selectedCategory = button.dataset.category;
+    selectedCategory = button.dataset.category || "all";
 
-    categoryFilters.querySelectorAll(".filter-button")
-      .forEach((item) => {
-        const active = item === button;
-        item.classList.toggle("active", active);
-        item.setAttribute("aria-pressed", String(active));
-      });
+    categoryFilters.querySelectorAll(".filter-button").forEach((item) => {
+      const active = item === button;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
 
     renderProjects();
   });
 }
 
-/* ===== Close the Details Popup ===== */
-
+/* ===== 9. Close Project Popup ===== */
 if (closeProjectModal) {
   closeProjectModal.addEventListener("click", hideProjectDetails);
 }
@@ -592,7 +357,211 @@ if (projectModal) {
   });
 }
 
-// Display projects when the page loads.
-renderProjects();
+/* ===== 10. Scroll Progress and Back to Top ===== */
+const scrollProgress = document.getElementById("scrollProgress");
+const backToTop = document.getElementById("backToTop");
 
+function updateScrollUI() {
+  const scrollableHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
 
+  const progress = scrollableHeight > 0
+    ? (window.scrollY / scrollableHeight) * 100
+    : 0;
+
+  if (scrollProgress) {
+    scrollProgress.style.width = `${progress}%`;
+  }
+
+  if (backToTop) {
+    backToTop.classList.toggle("visible", window.scrollY > 350);
+  }
+}
+
+window.addEventListener("scroll", updateScrollUI, { passive: true });
+window.addEventListener("resize", updateScrollUI);
+
+if (backToTop) {
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+updateScrollUI();
+
+/* ===== 11. Addis Ababa Live Clock ===== */
+const localClock = document.getElementById("localClock");
+
+function updateClock() {
+  if (!localClock) return;
+
+  localClock.textContent = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Addis_Ababa",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  }).format(new Date());
+}
+
+if (localClock) {
+  updateClock();
+  window.setInterval(updateClock, 1000);
+}
+
+/* ===== 12. Current Year ===== */
+const currentYear = document.getElementById("currentYear");
+
+if (currentYear) {
+  currentYear.textContent = new Date().getFullYear();
+}
+
+/* ===== 13. Contact Form ===== */
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const name = document.getElementById("contactName")?.value.trim() || "";
+    const email = document.getElementById("contactEmail")?.value.trim() || "";
+    const message = document.getElementById("contactMessage")?.value.trim() || "";
+
+    const destination = "your.email@example.com";
+
+    if (destination === "your.email@example.com") {
+      if (formMessage) {
+        formMessage.textContent =
+          "Please configure your email address in script.js before using this form.";
+      }
+      return;
+    }
+
+    const subject = encodeURIComponent(`Portfolio message from ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\n${message}`
+    );
+
+    if (formMessage) {
+      formMessage.textContent = "Opening your email application...";
+    }
+
+    window.location.href =
+      `mailto:${destination}?subject=${subject}&body=${body}`;
+  });
+}
+
+/* ===== 14. Active Navigation Link ===== */
+const sections = [...document.querySelectorAll("main section[id]")];
+const navLinks = navigation
+  ? [...navigation.querySelectorAll("a")]
+  : [];
+
+if ("IntersectionObserver" in window && navLinks.length) {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        navLinks.forEach((link) => {
+          const active =
+            link.getAttribute("href") === `#${entry.target.id}`;
+
+          link.classList.toggle("active", active);
+
+          if (active) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      });
+    },
+    { rootMargin: "-30% 0px -60% 0px" }
+  );
+
+  sections.forEach((section) => sectionObserver.observe(section));
+}
+
+/* ===== 15. Animated Statistics ===== */
+const statNumbers = [...document.querySelectorAll("[data-count]")];
+
+if ("IntersectionObserver" in window && statNumbers.length) {
+  const statObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        const element = entry.target;
+        const target = Number(element.dataset.count) || 0;
+        const duration = 900;
+        const start = performance.now();
+
+        function countUp(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          element.textContent = String(Math.round(target * progress));
+
+          if (progress < 1) {
+            window.requestAnimationFrame(countUp);
+          }
+        }
+
+        window.requestAnimationFrame(countUp);
+        statObserver.unobserve(element);
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  statNumbers.forEach((element) => statObserver.observe(element));
+}
+
+/* ===== 16. Animated Skill Bars ===== */
+function setupSkillBars() {
+  const skillFills = document.querySelectorAll(".skill-fill");
+  const skillsSection = document.querySelector("#skills");
+
+  if (!skillsSection) return;
+
+  const animateSkills = () => {
+    skillFills.forEach((bar) => {
+      bar.style.width = bar.dataset.width || "0%";
+    });
+  };
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateSkills();
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(skillsSection);
+  } else {
+    animateSkills();
+  }
+}
+
+/* ===== 17. Initialize Website ===== */
+function initializePortfolio() {
+  loadProjects();
+  setupSkillBars();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializePortfolio);
+} else {
+  initializePortfolio();
+}
+const modalDone = document.getElementById("modalDone");
+
+if (modalDone) {
+  modalDone.addEventListener("click", hideProjectDetails);
+}

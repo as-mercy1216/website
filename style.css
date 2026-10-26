@@ -113,9 +113,9 @@ a,
   justify-content: space-between;
   gap: 20px;
   padding: 14px 6%;
-  background: var(--header-bg);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(18px);
+ background: transparent;
+border-bottom: none;
+backdrop-filter: none;
 }
 
 .logo {
@@ -131,14 +131,17 @@ a,
 .navigation {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   gap: clamp(12px, 1.8vw, 25px);
+  margin-left: auto;
+  transform: translateX(30px);
 }
 
 .navigation a {
   color: var(--muted);
-  font-size: 0.87rem;
+  font-size: 0.78rem;
   transition: color 0.2s ease;
+  gap: 12px;
 }
 
 .navigation a:hover,
@@ -158,6 +161,8 @@ a,
   background: var(--surface);
   cursor: pointer;
   font-size: 1.2rem;
+  margin-left: 30px;
+flex-shrink: 0;
 }
 
 .menu-toggle {
@@ -233,9 +238,9 @@ main {
 
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 30px;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: nowrap;
 }
 
 .button {
@@ -1888,6 +1893,9 @@ img {
   place-items: center;
   padding: 20px;
 }
+.project-modal:not([hidden]) {
+  display: grid;
+}
 
 .project-modal-backdrop {
   position: absolute;
@@ -1965,5 +1973,63 @@ img {
 
   .project-modal-content {
     padding: 25px 20px;
+  }
+}
+
+/* ===== Certificate Cards ===== */
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.certificate-card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid rgba(139, 124, 255, 0.25);
+  border-radius: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.certificate-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.certificate-image {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.certificate-info {
+  padding: 20px;
+}
+
+.certificate-info h3 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+.certificate-info p {
+  margin: 0;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .certificates-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .hero-actions {
+    flex-wrap: wrap;
   }
 }

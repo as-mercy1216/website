@@ -36,3 +36,4 @@ db.prepare(`
 console.log("Database and tables are ready!");
 
 module.exports = db;
+
