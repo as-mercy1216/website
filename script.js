@@ -417,38 +417,44 @@ if (currentYear) {
 }
 
 /* ===== 13. Contact Form ===== */
+// ===== Contact Form =====
 const contactForm = document.getElementById("contactForm");
 const formMessage = document.getElementById("formMessage");
 
-if (contactForm) {
-  contactForm.addEventListener("submit", (event) => {
+if (contactForm && formMessage) {
+  contactForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    const name = document.getElementById("contactName")?.value.trim() || "";
-    const email = document.getElementById("contactEmail")?.value.trim() || "";
-    const message = document.getElementById("contactMessage")?.value.trim() || "";
-
-    const destination = "your.email@example.com";
-
-    if (destination === "your.email@example.com") {
-      if (formMessage) {
-        formMessage.textContent =
-          "Please configure your email address in script.js before using this form.";
-      }
-      return;
-    }
-
-    const subject = encodeURIComponent(`Portfolio message from ${name}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\n${message}`
+    const submitButton = contactForm.querySelector(
+      'button[type="submit"]'
     );
 
-    if (formMessage) {
-      formMessage.textContent = "Opening your email application...";
-    }
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
 
-    window.location.href =
-      `mailto:${destination}?subject=${subject}&body=${body}`;
+    try {
+      const response = await fetch(contactForm.action, {
+        method: "POST",
+        body: new FormData(contactForm),
+        headers: {
+          Accept: "application/json"
+        }
+      });
+
+      if (response.ok) {
+        formMessage.textContent = "Message sent successfully!";
+        contactForm.reset();
+      } else {
+        formMessage.textContent =
+          "Could not send your message. Please try again.";
+      }
+    } catch (error) {
+      formMessage.textContent =
+        "Connection error. Please try again.";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "Prepare Message";
+    }
   });
 }
 
@@ -564,4 +570,12 @@ const modalDone = document.getElementById("modalDone");
 
 if (modalDone) {
   modalDone.addEventListener("click", hideProjectDetails);
+}
+
+function toggleCertificateDescription(button) {
+  const description = button.previousElementSibling;
+  const expanded = description.classList.toggle("expanded");
+
+  button.textContent = expanded ? "View Less" : "View More";
+  button.setAttribute("aria-expanded", String(expanded));
 }

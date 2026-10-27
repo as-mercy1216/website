@@ -425,23 +425,7 @@
     Achievements &amp; <span class="accent">Awards</span>
   </h2>
 
-  <!-- Achievement Statistics -->
-  <div class="stats-grid">
-    <article class="stat-card">
-      <strong data-count="0">0</strong>
-      <span>Projects completed</span>
-    </article>
-
-    <article class="stat-card">
-      <strong data-count="0">0</strong>
-      <span>Technologies learned</span>
-    </article>
-
-    <article class="stat-card">
-      <strong data-count="0">0</strong>
-      <span>Certificates earned</span>
-    </article>
-  </div>
+  
 
   <!-- Certificates Gallery -->
   <h3 class="section-subtitle">My Certificates</h3>
@@ -457,11 +441,19 @@
     >
     <div class="certificate-info">
       <h3>Graphic Design</h3>
-      <p>Through my experience in graphic design, I developed my creativity and ability to communicate 
+      <p class="certificate-description">Through my experience in graphic design, I developed my creativity and ability to communicate 
         ideas through visual content. I explored different design techniques, layouts, colors,
          and typography to create attractive and meaningful designs. This experience helped me
           strengthen my attention to detail, visual communication, and problem-solving skills while 
           learning how to turn ideas into engaging visual experiences..</p>
+          <button
+  type="button"
+  class="certificate-toggle"
+  aria-expanded="false"
+  onclick="toggleCertificateDescription(this)"
+>
+  View More
+</button>
     </div>
   </article>
 
@@ -474,12 +466,24 @@
     >
     <div class="certificate-info">
       <h3>African Union Youth Delegate – FAO Representation</h3>
-      <p>Participating as an African Union Youth Delegate representing youth perspectives in connection 
+      <p class="certificate-description">Participating as an African Union Youth Delegate representing youth perspectives in connection 
         with the Food and Agriculture Organization (FAO) provided an opportunity to engage with important
          issues affecting young people and communities. Through this experience, I gained a deeper 
          understanding of youth empowerment, food security, sustainable agriculture, and the importance
           of youth participation in decision-making. </p>
+          
+
+<button
+  type="button"
+  class="certificate-toggle"
+  aria-expanded="false"
+  onclick="toggleCertificateDescription(this)"
+>
+  View More
+</button>
+
     </div>
+    
   </article>
 
   <!-- Certificate 3 -->
@@ -491,12 +495,20 @@
     >
     <div class="certificate-info">
       <h3>Assistant Traffic Officer</h3>
-      <p>My experience as an Assistant Traffic Officer helped me understand the importance
+      <p class="certificate-description">My experience as an Assistant Traffic Officer helped me understand the importance
          of road safety, traffic management, and public responsibility. I supported efforts 
          to maintain orderly traffic movement and promote safer interactions between drivers
           and pedestrians. This role strengthened my sense of discipline, responsibility, observation, 
           and communication while teaching me the importance of teamwork
          and staying attentive in situations that require quick and careful decisions.</p>
+         <button
+  type="button"
+  class="certificate-toggle"
+  aria-expanded="false"
+  onclick="toggleCertificateDescription(this)"
+>
+  View More
+</button>
     </div>
   </article>
 
@@ -509,7 +521,7 @@
     >
     <div class="certificate-info">
       <h3>Volunteer Tutor for Underprivileged Children</h3>
-      <p>As a volunteer tutor for children from underprivileged backgrounds,
+      <p class="certificate-description">As a volunteer tutor for children from underprivileged backgrounds,
          I dedicated my time to supporting their education and helping them improve their
           understanding of school subjects. I worked to create a supportive learning environment
            where children could ask questions, practice their skills, and gain confidence in their
@@ -517,6 +529,14 @@
             skills while reminding me of the importance of education and equal learning opportunities.
             It also allowed me 
         to contribute to the children's academic development and personal growth.</p>
+        <button
+  type="button"
+  class="certificate-toggle"
+  aria-expanded="false"
+  onclick="toggleCertificateDescription(this)"
+>
+  View More
+</button>
     </div>
   </article>
 
@@ -524,21 +544,93 @@
 </section>
 
 
-    <!-- Testimonials -->
-    <section class="section" id="testimonials">
-      <p class="eyebrow">KIND WORDS</p>
-      <h2 class="section-title">Testimonials</h2>
 
-      <article class="info-card">
-        <p>
-          Real feedback from teammates, mentors, clients, or lecturers
-          can appear here.
+
+<!-- Testimonials and Feedback -->
+<section class="section" id="testimonials">
+  <p class="eyebrow">KIND WORDS</p>
+  <h2 class="section-title">
+    Testimonials <span class="accent">& Feedback</span>
+  </h2>
+
+  <div class="feedback-layout">
+
+    <!-- Left: Testimonials -->
+    <div class="testimonials-column">
+      <article class="info-card testimonial-card">
+        <p class="testimonial-text">
+          “Mihret is friendly, cooperative, and open to new ideas.
+          She listens to feedback and tries to improve whenever she
+          works with others.”
         </p>
-        <p class="testimonial-note">
-          Add genuine testimonials when you have permission to share them.
-        </p>
+        <div class="testimonial-author">
+          <h3>Mekdes Kedir</h3>
+          <p class="testimonial-note">Classmate</p>
+        </div>
       </article>
-    </section>
+
+      <article class="info-card testimonial-card">
+        <p class="testimonial-text">
+          “Mihret is a highly motivated and dedicated individual who
+          consistently demonstrates a strong work ethic and a passion
+          for learning. She is adaptable and willing to take on new
+          challenges.”
+        </p>
+        <div class="testimonial-author">
+          <h3>Abel Tadesse</h3>
+          <p class="testimonial-note">Classmate</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- Right: Leave Feedback -->
+    <div class="feedback-column">
+      <h3>Leave Feedback</h3>
+      <p class="section-description">
+        Have a suggestion or comment? I'd love to hear from you.
+      </p>
+
+      <form
+        class="contact-form feedback-form"
+        action="https://formspree.io/f/mqpppjnz"
+        method="POST"
+      >
+        <label for="feedbackName">Your name</label>
+        <input
+          id="feedbackName"
+          name="name"
+          type="text"
+          placeholder="Enter your name"
+          required
+        >
+
+        <label for="feedbackEmail">Your email</label>
+        <input
+          id="feedbackEmail"
+          name="email"
+          type="email"
+          placeholder="you@example.com"
+          required
+        >
+
+        <label for="feedbackMessage">Your feedback</label>
+        <textarea
+          id="feedbackMessage"
+          name="message"
+          rows="4"
+          placeholder="Write your feedback..."
+          required
+        ></textarea>
+
+        <button type="submit" class="button primary-button">
+          Send Feedback
+        </button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
 
   
 <!-- Contact -->
@@ -554,32 +646,42 @@
     Feel free to reach out through any of the platforms below.
   </p>
 
-  <div class="contact-links">
-    <!-- Email -->
-    <a href="mailto:asromawitt12@gmail.com">
-      <i class="fas fa-envelope" aria-hidden="true"></i>
-      Email Me
-    </a>
+ 
+<div class="contact-links">
+  <a href="mailto:asromawitt12@gmail.com"
+     aria-label="Email me"
+     title="Email">
+    <i class="fas fa-envelope" aria-hidden="true"></i>
+  </a>
 
-    <!-- GitHub -->
-    <a href="https://github.com/as-mercy1216"
-       target="_blank"
-       rel="noopener noreferrer">
-      <i class="fab fa-github" aria-hidden="true"></i>
-      GitHub
-    </a>
+  <a href="https://github.com/as-mercy1216"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="GitHub"
+     title="GitHub">
+    <i class="fab fa-github" aria-hidden="true"></i>
+  </a>
 
-    <!-- Instagram -->
-    <a href="https://www.instagram.com/as_mercy12/"
-       target="_blank"
-       rel="noopener noreferrer">
-      <i class="fab fa-instagram" aria-hidden="true"></i>
-      Instagram
-    </a>
-  </div>
+  <a href="https://www.instagram.com/as_mercy12/"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Instagram"
+     title="Instagram">
+    <i class="fab fa-instagram" aria-hidden="true"></i>
+  </a>
+</div>
+
+
 
   <!-- Contact Form -->
-  <form class="contact-form" id="contactForm">
+
+<form
+  class="contact-form"
+  id="contactForm"
+  action="https://formspree.io/f/mqpppjnz"
+  method="POST"
+>
+
     <label for="contactName">Your name</label>
     <input
       id="contactName"
